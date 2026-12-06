@@ -62,20 +62,24 @@ Compress photos at https://squoosh.app (JPG, quality 70–75) so the site stays 
 
 > The current demo photos are free Unsplash images (https://unsplash.com/license). Replace them with the salon's real photos before going live.
 
-### 6. Deploy to Cloudflare Pages (free)
+### 6. Deploy to Cloudflare (free)
+
+Cloudflare's dashboard now combines Pages into **Workers**. This repo already includes `wrangler.jsonc`, which tells Cloudflare to serve the folder as a static site. `.assetsignore` keeps the docs and git files from being published.
+
+For a new client, change `"name"` in `wrangler.jsonc` to the client's project name, e.g. `glow-salon`.
 
 **Option A: connect GitHub** (auto-updates when you push)
 1. Push the folder to a GitHub repo.
-2. In the Cloudflare dashboard, go to **Workers & Pages → Create → Pages → Connect to Git**.
-3. Pick the repo. Set framework preset to **None**, leave the build command **empty**, and set the output directory to **`/`**.
-4. Click **Save and Deploy**. You get a link like `https://glow-salon.pages.dev`.
+2. In the Cloudflare dashboard, go to **Compute → Workers & Pages → Create application → From Git repository → Continue with GitHub**.
+3. Pick the repo. Keep the project name the same as `"name"` in `wrangler.jsonc`. Leave **Build command** empty and keep **Deploy command** as `npx wrangler deploy`.
+4. Click **Deploy**. You get a link like `https://glow-salon.<your-subdomain>.workers.dev`.
 
-**Option B: drag and drop**
-In **Workers & Pages → Create → Pages → Upload assets**, drag the folder in.
+**Option B: drag and drop** (no auto-updates)
+In **Workers & Pages → Create application → Upload your static files**, drag in the folder. Leave out README.md, CLIENT_CHECKLIST.md and the `.git` folder.
 
 **After deploying:**
-- Put the live URL into `siteUrl` in `config.js`. Change `og:image` in `index.html` to the full URL (e.g. `https://glow-salon.pages.dev/images/og-image.jpg`) so previews show the photo.
-- Custom domain: open the Pages project, go to **Custom domains**, and add e.g. `glowsalon.in`.
+- Put the live URL into `siteUrl` in `config.js`. Change `og:image` in `index.html` to the full URL (e.g. `https://glow-salon.<your-subdomain>.workers.dev/images/og-image.jpg`) so previews show the photo.
+- Custom domain: open the project, go to **Settings → Domains & Routes → Add → Custom domain**, and add e.g. `glowsalon.in`.
 - Test the share preview by pasting the link into a WhatsApp chat.
 
 ## Features
