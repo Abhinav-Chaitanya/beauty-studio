@@ -58,12 +58,12 @@
   }).join("");
 
   /* ---------- Services ---------- */
-  $("#servicesGrid").innerHTML = (S.services || []).map(function (s) {
+  $("#servicesGrid").innerHTML = (S.services || []).map(function (s, i) {
     return '<article class="card service reveal">' +
       '<div class="service__top"><h3 class="service__name">' + esc(s.name) + '</h3>' +
       '<span class="service__price">' + (s.from ? "<small>from</small>" : "") + esc(money(s.price)) + "</span></div>" +
       '<p class="service__desc">' + esc(s.description) + "</p>" +
-      '<a class="btn btn--outline service__book" target="_blank" rel="noopener" href="' + esc(waLink("Hi! I'd like to book a " + s.name + ".")) + '">Book this</a>' +
+      '<a class="btn btn--outline service__book" data-book data-service="' + i + '" target="_blank" rel="noopener" href="' + esc(waLink("Hi! I'd like to book a " + s.name + ".")) + '">Book this</a>' +
       "</article>";
   }).join("");
 
@@ -223,6 +223,152 @@
   ldTag.type = "application/ld+json";
   ldTag.textContent = JSON.stringify(ld);
   document.head.appendChild(ldTag);
+
+  /* ---------- Booking form ---------- */
+  if (S.bookingForm !== false) setupBooking();
+
+  function setupBooking() {
+    var modal = $("#booking"), form = $("#bookingForm");
+    var nameIn = $("#bkName"), svcIn = $("#bkService"), noteIn = $("#bkNote");
+    var daysEl = $("#bkDays"), slotsEl = $("#bkSlots"), errEl = $("#bkError");
+    var services = S.services || [];
+    var step = Number(S.slotMinutes) || 30;
+    var ahead = Number(S.bookingDays) || 14;
+    var LEAD = 30; // earliest slot today is at least this many minutes from now
+    var WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+    var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    var days = [], dayIdx = -1, slotMin = null, lastFocus = null;
+
+    svcIn.innerHTML = '<option value="">Choose a service</option>' + services.map(function (sv, i) {
+      return '<option value="' + i + '">' + esc(sv.name) + " · " + (sv.from ? "from " : "") + esc(money(sv.price)) + "</option>";
+    }).join("");
+
+    var mm = function (m) { return Math.floor(m / 60) + ":" + String(m % 60).padStart(2, "0"); };
+
+    function salonToday() { // today's date in the salon's time zone, as a UTC timestamp
+      try {
+        var p = new Intl.DateTimeFormat("en-CA", { timeZone: tz, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date()).split("-");
+        return Date.UTC(+p[0], +p[1] - 1, +p[2]);
+      } catch (e) {
+        var d = new Date(); return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+      }
+    }
+
+    function buildDays() {
+      var base = salonToday(), nowM = salonNow().mins;
+      days = [];
+      for (var i = 0; i < ahead; i++) {
+        var dt = new Date(base + i * 864e5);
+        var h = hours.find(function (x) { return x.day === WEEK[dt.getUTCDay()]; });
+        var slots = [];
+        if (h && !isClosed(h)) {
+          for (var m = toMins(h.open); m + step <= toMins(h.close); m += step) {
+            if (i === 0 && m < nowM + LEAD) continue;
+            slots.push(m);
+          }
+        }
+        days.push({ dt: dt, slots: slots, closed: !h || isClosed(h) });
+      }
+    }
+
+    function renderDays() {
+      daysEl.innerHTML = days.map(function (d, i) {
+        var label = i === 0 ? "Today" : i === 1 ? "Tmrw" : WEEK[d.dt.getUTCDay()].slice(0, 3);
+        var aria = WEEK[d.dt.getUTCDay()] + " " + d.dt.getUTCDate() + " " + MON[d.dt.getUTCMonth()] + (d.slots.length ? "" : d.closed ? ", closed" : ", no slots left");
+        return '<button type="button" class="day" data-i="' + i + '" aria-pressed="' + (i === dayIdx) + '" aria-label="' + aria + '"' + (d.slots.length ? "" : " disabled") + ">" +
+          '<span class="day__wd">' + label + '</span><span class="day__d">' + d.dt.getUTCDate() + '</span><span class="day__m">' + MON[d.dt.getUTCMonth()] + "</span></button>";
+      }).join("");
+    }
+
+    function renderSlots() {
+      var d = days[dayIdx];
+      if (!d) { slotsEl.innerHTML = '<p class="slots__empty">Pick a date first.</p>'; return; }
+      slotsEl.innerHTML = d.slots.map(function (m) {
+        return '<button type="button" class="slot" data-m="' + m + '" aria-pressed="' + (m === slotMin) + '">' + fmt(mm(m)) + "</button>";
+      }).join("");
+    }
+
+    function selectDay(i) {
+      dayIdx = i; slotMin = null;
+      $$(".day", daysEl).forEach(function (b) { b.setAttribute("aria-pressed", +b.dataset.i === i); });
+      renderSlots();
+    }
+
+    daysEl.addEventListener("click", function (e) {
+      var b = e.target.closest(".day"); if (b && !b.disabled) { selectDay(+b.dataset.i); errEl.textContent = ""; }
+    });
+    slotsEl.addEventListener("click", function (e) {
+      var b = e.target.closest(".slot"); if (!b) return;
+      slotMin = +b.dataset.m; errEl.textContent = "";
+      $$(".slot", slotsEl).forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+    });
+
+    function openBooking(serviceIndex) {
+      lastFocus = document.activeElement;
+      buildDays();
+      dayIdx = days.findIndex(function (d) { return d.slots.length; });
+      slotMin = null;
+      renderDays(); renderSlots();
+      if (serviceIndex != null && serviceIndex !== "") svcIn.value = serviceIndex;
+      errEl.textContent = "";
+      modal.hidden = false;
+      document.body.style.overflow = "hidden";
+      var sel = $(".day[aria-pressed=true]", daysEl);
+      if (sel) sel.scrollIntoView({ block: "nearest", inline: "center" });
+      setTimeout(function () { (nameIn.value ? svcIn : nameIn).focus({ preventScroll: true }); }, 50);
+    }
+    function closeBooking() {
+      modal.hidden = true;
+      document.body.style.overflow = "";
+      if (lastFocus) lastFocus.focus({ preventScroll: true });
+    }
+
+    $$("[data-close]", modal).forEach(function (b) { b.addEventListener("click", closeBooking); });
+    document.addEventListener("keydown", function (e) {
+      if (modal.hidden) return;
+      if (e.key === "Escape") closeBooking();
+      if (e.key === "Tab") { // keep keyboard focus inside the form
+        var f = $$("button:not(:disabled), input, select, textarea", form);
+        var first = f[0], last = f[f.length - 1];
+        if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+        else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      }
+    });
+
+    // "Book Now" / "Book this" buttons open the form instead of WhatsApp
+    document.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-book]"); if (!b) return;
+      e.preventDefault();
+      openBooking(b.dataset.service);
+    });
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = nameIn.value.trim(), sv = services[svcIn.value], d = days[dayIdx];
+      if (!name) { errEl.textContent = "Please enter your name."; nameIn.focus(); return; }
+      if (!sv) { errEl.textContent = "Please choose a service."; svcIn.focus(); return; }
+      if (!d) { errEl.textContent = "Please pick a date."; return; }
+      if (slotMin === null) { errEl.textContent = "Please pick a time."; slotsEl.scrollIntoView({ block: "nearest" }); return; }
+
+      var dateTxt = WEEK[d.dt.getUTCDay()].slice(0, 3) + ", " + d.dt.getUTCDate() + " " + MON[d.dt.getUTCMonth()] + " " + d.dt.getUTCFullYear();
+      var lines = [
+        "Hi " + S.name + "! I'd like to book an appointment.",
+        "",
+        "Name: " + name,
+        "Service: " + sv.name + " (" + (sv.from ? "from " : "") + money(sv.price) + ")",
+        "Date: " + dateTxt,
+        "Time: " + fmt(mm(slotMin))
+      ];
+      var note = noteIn.value.trim();
+      if (note) lines.push("Note: " + note);
+      lines.push("", "Please confirm my slot. Thank you!");
+
+      var url = waLink(lines.join("\n"));
+      var win = window.open(url, "_blank");
+      if (win) win.opener = null; else window.location.href = url;
+      closeBooking();
+    });
+  }
 
   /* ---------- Nav ---------- */
   var nav = $("#nav"), toggle = $("#navToggle"), menu = $("#navMenu");

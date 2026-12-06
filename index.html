@@ -44,7 +44,7 @@
       <a href="#gallery">Gallery</a>
       <a href="#timings">Timings</a>
       <a href="#location">Location</a>
-      <a href="#" class="btn btn--gold btn--sm" data-wa>Book Now</a>
+      <a href="#" class="btn btn--gold btn--sm" data-wa data-book>Book Now</a>
     </nav>
   </header>
 
@@ -58,7 +58,7 @@
         <h1 class="hero__title" data-name></h1>
         <p class="hero__tagline" data-tagline></p>
         <div class="hero__actions">
-          <a href="#" class="btn btn--wa" data-wa target="_blank" rel="noopener">
+          <a href="#" class="btn btn--wa" data-wa data-book target="_blank" rel="noopener">
             <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> <span class="lbl-long">Book on WhatsApp</span><span class="lbl-short">Book Now</span>
           </a>
           <a href="#" class="btn btn--ghost" data-tel>
@@ -177,6 +177,47 @@
   <a href="#" class="call-float" data-tel aria-label="Call now">
     <svg aria-hidden="true"><use href="#i-phone"/></svg><span>Call</span>
   </a>
+
+  <!-- Booking form (turned on/off with bookingForm in config.js) -->
+  <div class="booking" id="booking" role="dialog" aria-modal="true" aria-labelledby="bkTitle" hidden>
+    <div class="booking__backdrop" data-close></div>
+    <form class="booking__panel" id="bookingForm" novalidate>
+      <button type="button" class="booking__close" data-close aria-label="Close booking form">&times;</button>
+      <p class="eyebrow">Book an appointment</p>
+      <h2 class="booking__title" id="bkTitle">Reserve your slot</h2>
+
+      <label class="field">
+        <span class="field__label">Your name</span>
+        <input id="bkName" name="name" type="text" autocomplete="name" maxlength="60" placeholder="e.g. Priya Sharma" required>
+      </label>
+
+      <label class="field">
+        <span class="field__label">Service</span>
+        <select id="bkService" name="service" required></select>
+      </label>
+
+      <div class="field">
+        <span class="field__label" id="bkDayLbl">Date</span>
+        <div class="days" id="bkDays" role="group" aria-labelledby="bkDayLbl"></div>
+      </div>
+
+      <div class="field">
+        <span class="field__label" id="bkSlotLbl">Time</span>
+        <div class="slots" id="bkSlots" role="group" aria-labelledby="bkSlotLbl"></div>
+      </div>
+
+      <label class="field">
+        <span class="field__label">Note <small>(optional)</small></span>
+        <textarea id="bkNote" name="note" rows="2" maxlength="200" placeholder="Anything we should know?"></textarea>
+      </label>
+
+      <p class="booking__error" id="bkError" role="alert"></p>
+      <button type="submit" class="btn btn--wa booking__submit">
+        <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Confirm on WhatsApp
+      </button>
+      <p class="booking__hint">This opens WhatsApp with your booking details. The salon will reply to confirm your slot.</p>
+    </form>
+  </div>
 
   <!-- Lightbox -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>

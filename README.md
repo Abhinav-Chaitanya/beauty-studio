@@ -43,6 +43,7 @@ Change every value: name, tagline, phone, WhatsApp, address, Maps link, hours, s
 - **Services:** set `from: true` to show "from ₹499".
 - **Offers:** delete them all (`offers: []`) and the section hides itself.
 - **Social:** set a link to `""` to hide its icon.
+- **Booking form:** `bookingForm: true` makes "Book Now" and "Book this" open a form (service, date, time, name) that sends a neat booking message on WhatsApp. Set it to `false` for the simpler plan where those buttons go straight to WhatsApp. `slotMinutes` sets the gap between time slots, and `bookingDays` sets how many days ahead customers can book.
 - **Demo label:** for a real client, set `demoNotice: ""` to remove the "Sample website" note from the footer.
 - **Logo:** put the file in `/images` and set `logo: "images/logo.png"`. Leave it empty to show the name in a serif font.
 
@@ -84,6 +85,7 @@ In **Workers & Pages → Create application → Upload your static files**, drag
 - Test the share preview by pasting the link into a WhatsApp chat.
 
 ## Features
+- Booking form: customer picks service, date and time (only within opening hours, past times blocked), then it opens WhatsApp with all the details filled in
 - Floating WhatsApp button with a pre-filled message, plus a "Book this" button on every service
 - Sticky "Call" button on phones
 - Opening hours with today highlighted and an "Open now / Closed now" badge (salon's time zone)

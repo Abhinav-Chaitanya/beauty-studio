@@ -107,6 +107,15 @@ window.SALON = {
     facebook:  "https://www.facebook.com/"
   },
 
+  /* ---------- Booking form ----------
+     true:  "Book Now" and "Book this" open a form (service, date, time, name)
+            that sends a neat booking message on WhatsApp.
+     false: those buttons go straight to WhatsApp (simpler "Basic" plan).
+     The floating WhatsApp and Call buttons always go straight through.   */
+  bookingForm: true,
+  slotMinutes: 30,      // gap between time slots
+  bookingDays: 14,      // how many days ahead customers can pick
+
   /* ---------- Demo label ----------
      Shown in the footer. Set to "" for a real client's live site. */
   demoNotice: "Sample website for demonstration. Name, address, prices and photos are illustrative.",

@@ -354,6 +354,59 @@ button { font: inherit; cursor: pointer; }
 .call-float svg { width: 20px; height: 20px; color: var(--rose); }
 @media (min-width: 900px) { .call-float { display: none; } }
 
+/* ---------- Booking form ---------- */
+.booking { position: fixed; inset: 0; z-index: 110; display: flex; align-items: flex-end; justify-content: center; }
+.booking[hidden] { display: none; }
+.booking__backdrop { position: absolute; inset: 0; background: rgba(15, 13, 14, .6); backdrop-filter: blur(4px); animation: fade .3s ease; }
+.booking__panel {
+  position: relative; width: 100%; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain;
+  background: var(--ivory); border-radius: 22px 22px 0 0;
+  padding: 1.75rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom));
+  box-shadow: 0 -10px 40px rgba(0,0,0,.25);
+  animation: sheet-up .4s var(--ease);
+}
+@keyframes sheet-up { from { transform: translateY(40px); opacity: 0; } }
+@media (min-width: 640px) {
+  .booking { align-items: center; padding: 1.5rem; }
+  .booking__panel { max-width: 520px; border-radius: var(--radius); padding: 2.25rem 2rem 2rem; }
+}
+.booking__close {
+  position: absolute; top: .75rem; right: .75rem; width: 44px; height: 44px; border: 0; border-radius: 50%;
+  background: var(--blush); color: var(--charcoal); font-size: 1.6rem; line-height: 1;
+}
+.booking__title { font-family: var(--serif); font-weight: 500; font-size: 2rem; line-height: 1.15; margin: 0 0 1.25rem; color: var(--charcoal); }
+.field { display: block; margin-bottom: 1.1rem; }
+.field__label { display: block; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 500; color: var(--ink-soft); margin-bottom: .45rem; }
+.field__label small { text-transform: none; letter-spacing: 0; font-weight: 300; }
+.field input, .field select, .field textarea {
+  width: 100%; font: inherit; font-size: 16px; /* 16px stops phones zooming in */
+  color: var(--ink); background: var(--white); border: 1px solid #e6d6d0; border-radius: 12px;
+  padding: .8rem .95rem; min-height: 48px; transition: border-color .2s, box-shadow .2s;
+}
+.field textarea { resize: vertical; min-height: 64px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--rose-deep); box-shadow: 0 0 0 3px rgba(212,165,154,.3); }
+
+.days { display: flex; gap: .5rem; overflow-x: auto; padding: 2px 2px .5rem; scroll-snap-type: x proximity; scrollbar-width: thin; }
+.day, .slot {
+  font: inherit; border: 1px solid #e6d6d0; background: var(--white); color: var(--ink);
+  transition: background .2s, border-color .2s, color .2s;
+}
+.day { flex: 0 0 auto; width: 62px; padding: .55rem 0; border-radius: 14px; text-align: center; line-height: 1.25; scroll-snap-align: start; }
+.day__wd { display: block; font-size: .7rem; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-soft); }
+.day__d { display: block; font-family: var(--serif); font-size: 1.45rem; font-weight: 600; }
+.day__m { display: block; font-size: .7rem; color: var(--ink-soft); }
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+@media (min-width: 420px) { .slots { grid-template-columns: repeat(4, 1fr); } }
+.slot { padding: .6rem .25rem; border-radius: 10px; font-size: .9rem; min-height: 44px; }
+.day:hover:not(:disabled), .slot:hover:not(:disabled) { border-color: var(--rose-deep); }
+.day[aria-pressed="true"], .slot[aria-pressed="true"] { background: var(--charcoal); border-color: var(--charcoal); color: #fff; }
+.day[aria-pressed="true"] .day__wd, .day[aria-pressed="true"] .day__m { color: var(--rose); }
+.day:disabled, .slot:disabled { opacity: .4; cursor: not-allowed; }
+.slots__empty { grid-column: 1 / -1; margin: 0; color: var(--ink-soft); font-size: .9rem; }
+.booking__error { min-height: 1.2em; margin: 0 0 .6rem; color: #b0413e; font-size: .9rem; font-weight: 500; }
+.booking__submit { width: 100%; }
+.booking__hint { margin: .8rem 0 0; font-size: .8rem; color: var(--ink-soft); text-align: center; }
+
 /* ---------- Scroll reveal ---------- */
 .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
 .js .reveal.is-visible { opacity: 1; transform: none; }
