@@ -107,6 +107,10 @@ window.SALON = {
     facebook:  "https://www.facebook.com/"
   },
 
+  /* ---------- Demo label ----------
+     Shown in the footer. Set to "" for a real client's live site. */
+  demoNotice: "Sample website for demonstration. Name, address, prices and photos are illustrative.",
+
   /* ---------- Footer credit ---------- */
   credit: { name: "Abhinav Chaitanya", url: "" },
 

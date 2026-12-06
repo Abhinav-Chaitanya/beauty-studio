@@ -177,6 +177,11 @@
     $("#credit").innerHTML = "Website by " + (S.credit.url ? '<a href="' + esc(S.credit.url) + '" target="_blank" rel="noopener">' + esc(S.credit.name) + "</a>" : esc(S.credit.name));
   }
 
+  if (S.demoNotice) {
+    $("#demoNotice").textContent = S.demoNotice;
+    $("#demoNotice").hidden = false;
+  }
+
   /* ---------- SEO: meta + LocalBusiness JSON-LD ---------- */
   var setMeta = function (attr, key, val) {
     if (!val) return;

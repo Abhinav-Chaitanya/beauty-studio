@@ -43,6 +43,7 @@ Change every value: name, tagline, phone, WhatsApp, address, Maps link, hours, s
 - **Services:** set `from: true` to show "from ₹499".
 - **Offers:** delete them all (`offers: []`) and the section hides itself.
 - **Social:** set a link to `""` to hide its icon.
+- **Demo label:** for a real client, set `demoNotice: ""` to remove the "Sample website" note from the footer.
 - **Logo:** put the file in `/images` and set `logo: "images/logo.png"`. Leave it empty to show the name in a serif font.
 
 ### 4. Edit the 7 marked lines in `index.html`

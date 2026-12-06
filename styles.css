@@ -324,6 +324,12 @@ button { font: inherit; cursor: pointer; }
 .footer__copy { margin: 0; opacity: .7; }
 .footer__credit { margin: .5rem 0 0; font-size: .78rem; opacity: .55; }
 .footer__credit a { text-decoration: underline; text-underline-offset: 3px; }
+.footer__demo {
+  display: inline-block; margin: 1.25rem auto 0; padding: .45rem 1rem; max-width: 34rem;
+  border: 1px dashed rgba(212,165,154,.55); border-radius: 999px;
+  font-size: .75rem; line-height: 1.5; color: var(--rose); letter-spacing: .02em;
+}
+.footer__demo[hidden] { display: none; }
 @media (min-width: 900px) { .footer { padding-bottom: 3rem; } }
 
 /* ---------- Floating buttons ---------- */
