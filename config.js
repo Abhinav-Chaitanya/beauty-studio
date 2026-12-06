@@ -1,7 +1,7 @@
 /* ==========================================================================
    CLIENT CONFIG — the ONLY file you edit for a new salon.
    Change the values below, replace the photos in /images, and you're done.
-   (Also update the 5 marked lines at the top of index.html — see README.)
+   (Also update the 7 marked lines at the top of index.html — see README.)
    ========================================================================== */
 
 window.SALON = {
@@ -112,5 +112,5 @@ window.SALON = {
 
   /* ---------- Search-engine data ---------- */
   priceRange: "₹₹",
-  siteUrl: "" // e.g. "https://beauty-studio.pages.dev" once deployed
+  siteUrl: "https://beauty-studio.pvac2005.workers.dev" // the live address, no slash at the end
 };

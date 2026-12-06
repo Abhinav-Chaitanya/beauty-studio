@@ -3,7 +3,7 @@
 A fast, mobile-first landing page for beauty salons. Plain HTML, CSS and JavaScript: no frameworks and no build step. Every business detail lives in **`config.js`**, so setting it up for a new salon takes about 15 minutes.
 
 ```
-index.html          page structure (no business details, except 5 marked SEO lines)
+index.html          page structure (no business details, except 7 marked SEO lines)
 styles.css          design
 script.js           builds the page from config.js (no need to edit)
 config.js           ← EDIT THIS for each client
@@ -45,8 +45,8 @@ Change every value: name, tagline, phone, WhatsApp, address, Maps link, hours, s
 - **Social:** set a link to `""` to hide its icon.
 - **Logo:** put the file in `/images` and set `logo: "images/logo.png"`. Leave it empty to show the name in a serif font.
 
-### 4. Edit the 5 marked lines in `index.html`
-At the top of `index.html`, between `EDIT FOR EACH CLIENT` and `END EDIT`, update the title, description, og:title and og:description. WhatsApp and Facebook link previews don't run JavaScript, so these must be typed in the HTML itself.
+### 4. Edit the 7 marked lines in `index.html`
+At the top of `index.html`, between `EDIT FOR EACH CLIENT` and `END EDIT`, update the title, description, og:title and og:description. After deploying, also put the live address into og:image, og:url and canonical. WhatsApp and Facebook link previews don't run JavaScript, so these must be typed in the HTML itself.
 
 ### 5. Replace the photos
 Keep the same file names, or update the names in `config.js`.
