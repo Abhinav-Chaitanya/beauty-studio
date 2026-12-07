@@ -355,15 +355,16 @@
 
       var dateTxt = WEEK[d.dt.getUTCDay()].slice(0, 3) + ", " + d.dt.getUTCDate() + " " + MON[d.dt.getUTCMonth()] + " " + d.dt.getUTCFullYear();
       var lines = [
-        "Hi " + S.name + "! I'd like to book an appointment.",
+        // *text* shows as bold in WhatsApp
+        "Hi *" + S.name + "*! I'd like to book an appointment.",
         "",
-        "Name: " + name,
-        "Service: " + sv.name + " (" + (sv.from ? "from " : "") + money(sv.price) + ")",
-        "Date: " + dateTxt,
-        "Time: " + fmt(mm(slotMin))
+        "*Name:* " + name,
+        "*Service:* " + sv.name + " (" + (sv.from ? "from " : "") + money(sv.price) + ")",
+        "*Date:* " + dateTxt,
+        "*Time:* " + fmt(mm(slotMin))
       ];
       var note = noteIn.value.trim();
-      if (note) lines.push("Note: " + note);
+      if (note) lines.push("*Note:* " + note);
       lines.push("", "Please confirm my slot. Thank you!");
 
       pendingUrl = waLink(lines.join("\n"));
