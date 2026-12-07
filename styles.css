@@ -426,7 +426,14 @@ button { font: inherit; cursor: pointer; }
 }
 .confirm__summary dt { color: var(--ink-soft); }
 .confirm__summary dd { margin: 0; font-weight: 500; color: var(--charcoal); overflow-wrap: anywhere; }
-.confirm__text { margin: 0 0 1.25rem; font-size: .9rem; color: var(--ink-soft); line-height: 1.6; }
+.confirm__text { margin: 0 0 .85rem; font-size: .9rem; color: var(--ink-soft); line-height: 1.6; }
+.confirm__note {
+  display: flex; gap: .6rem; align-items: flex-start; text-align: left;
+  margin: 0 0 1.25rem; padding: .75rem .9rem; border-radius: 12px;
+  background: #fbf3e6; border: 1px solid #f0dcbc; color: #6b5536; font-size: .84rem; line-height: 1.55;
+}
+.confirm__note svg { width: 18px; height: 18px; flex-shrink: 0; margin-top: .1rem; color: #c08a3e; }
+.confirm__note strong { color: #4f3d22; font-weight: 500; }
 
 /* ---------- Scroll reveal ---------- */
 .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
