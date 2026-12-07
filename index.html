@@ -212,11 +212,29 @@
       </label>
 
       <p class="booking__error" id="bkError" role="alert"></p>
-      <button type="submit" class="btn btn--wa booking__submit">
-        <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Confirm on WhatsApp
-      </button>
-      <p class="booking__hint">This opens WhatsApp with your booking details. The salon will reply to confirm your slot.</p>
+      <div class="booking__actions">
+        <button type="button" class="btn btn--light" data-close>Cancel</button>
+        <button type="submit" class="btn btn--wa">
+          <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Confirm on WhatsApp
+        </button>
+      </div>
     </form>
+
+    <!-- Review step before WhatsApp opens -->
+    <div class="confirm" id="bkConfirm" role="alertdialog" aria-modal="true" aria-labelledby="cfTitle" aria-describedby="cfText" hidden>
+      <div class="confirm__card">
+        <div class="confirm__icon" aria-hidden="true"><svg><use href="#i-wa"/></svg></div>
+        <h3 class="confirm__title" id="cfTitle">Almost done!</h3>
+        <dl class="confirm__summary" id="cfSummary"></dl>
+        <p class="confirm__text" id="cfText">Tapping <strong>Book Now</strong> opens WhatsApp with these details already filled in. Just press send, and the salon will reply to confirm your slot.</p>
+        <div class="booking__actions">
+          <button type="button" class="btn btn--light" id="cfCancel">Cancel</button>
+          <button type="button" class="btn btn--wa" id="cfBook">
+            <svg class="icon" aria-hidden="true"><use href="#i-wa"/></svg> Book Now
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- Lightbox -->

@@ -404,8 +404,29 @@ button { font: inherit; cursor: pointer; }
 .day:disabled, .slot:disabled { opacity: .4; cursor: not-allowed; }
 .slots__empty { grid-column: 1 / -1; margin: 0; color: var(--ink-soft); font-size: .9rem; }
 .booking__error { min-height: 1.2em; margin: 0 0 .6rem; color: #b0413e; font-size: .9rem; font-weight: 500; }
-.booking__submit { width: 100%; }
-.booking__hint { margin: .8rem 0 0; font-size: .8rem; color: var(--ink-soft); text-align: center; }
+.booking__actions { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-top: .25rem; }
+.booking__actions .btn { padding: .65rem 1.15rem; min-height: 44px; font-size: .88rem; }
+.btn--light { background: transparent; color: var(--ink); border: 1px solid #dccbc4; }
+.btn--light:hover { background: var(--blush); }
+
+.confirm { position: fixed; inset: 0; z-index: 120; display: grid; place-items: center; padding: 1.25rem; background: rgba(15, 13, 14, .55); animation: fade .25s ease; }
+.confirm[hidden] { display: none; }
+.confirm__card {
+  width: 100%; max-width: 380px; background: var(--white); border-radius: var(--radius);
+  padding: 1.75rem 1.4rem 1.4rem; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.3);
+  animation: pop .3s var(--ease);
+}
+@keyframes pop { from { transform: scale(.94); opacity: 0; } }
+.confirm__icon { width: 56px; height: 56px; margin: 0 auto .75rem; border-radius: 50%; display: grid; place-items: center; background: rgba(37, 211, 102, .12); color: var(--wa); }
+.confirm__icon svg { width: 28px; height: 28px; }
+.confirm__title { font-family: var(--serif); font-weight: 500; font-size: 1.8rem; margin: 0 0 1rem; color: var(--charcoal); }
+.confirm__summary {
+  display: grid; grid-template-columns: auto 1fr; gap: .45rem 1rem; margin: 0 0 1rem; padding: 1rem 1.1rem;
+  background: var(--blush); border-radius: 12px; text-align: left; font-size: .92rem;
+}
+.confirm__summary dt { color: var(--ink-soft); }
+.confirm__summary dd { margin: 0; font-weight: 500; color: var(--charcoal); overflow-wrap: anywhere; }
+.confirm__text { margin: 0 0 1.25rem; font-size: .9rem; color: var(--ink-soft); line-height: 1.6; }
 
 /* ---------- Scroll reveal ---------- */
 .js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s var(--ease), transform .7s var(--ease); }

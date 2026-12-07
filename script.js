@@ -237,7 +237,8 @@
     var LEAD = 30; // earliest slot today is at least this many minutes from now
     var WEEK = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
     var MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    var days = [], dayIdx = -1, slotMin = null, lastFocus = null;
+    var days = [], dayIdx = -1, slotMin = null, lastFocus = null, pendingUrl = null;
+    var confirmEl = $("#bkConfirm");
 
     svcIn.innerHTML = '<option value="">Choose a service</option>' + services.map(function (sv, i) {
       return '<option value="' + i + '">' + esc(sv.name) + " · " + (sv.from ? "from " : "") + esc(money(sv.price)) + "</option>";
@@ -319,6 +320,7 @@
     }
     function closeBooking() {
       modal.hidden = true;
+      confirmEl.hidden = true;
       document.body.style.overflow = "";
       if (lastFocus) lastFocus.focus({ preventScroll: true });
     }
@@ -326,9 +328,10 @@
     $$("[data-close]", modal).forEach(function (b) { b.addEventListener("click", closeBooking); });
     document.addEventListener("keydown", function (e) {
       if (modal.hidden) return;
-      if (e.key === "Escape") closeBooking();
-      if (e.key === "Tab") { // keep keyboard focus inside the form
-        var f = $$("button:not(:disabled), input, select, textarea", form);
+      var inConfirm = !confirmEl.hidden;
+      if (e.key === "Escape") { if (inConfirm) closeConfirm(); else closeBooking(); }
+      if (e.key === "Tab") { // keep keyboard focus inside the open box
+        var f = $$("button:not(:disabled), input, select, textarea", inConfirm ? confirmEl : form);
         var first = f[0], last = f[f.length - 1];
         if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
         else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
@@ -363,9 +366,26 @@
       if (note) lines.push("Note: " + note);
       lines.push("", "Please confirm my slot. Thank you!");
 
-      var url = waLink(lines.join("\n"));
-      var win = window.open(url, "_blank");
-      if (win) win.opener = null; else window.location.href = url;
+      pendingUrl = waLink(lines.join("\n"));
+      var rows = [["Name", name], ["Service", sv.name], ["Date", dateTxt], ["Time", fmt(mm(slotMin))]];
+      if (note) rows.push(["Note", note]);
+      $("#cfSummary").innerHTML = rows.map(function (r) { return "<dt>" + r[0] + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("");
+      confirmEl.hidden = false;
+      $("#cfBook").focus({ preventScroll: true });
+    });
+
+    // Review step: Cancel goes back to the form, Book Now opens WhatsApp
+    function closeConfirm() {
+      confirmEl.hidden = true;
+      $(".booking__actions .btn--wa", form).focus({ preventScroll: true });
+    }
+    $("#cfCancel").addEventListener("click", closeConfirm);
+    confirmEl.addEventListener("click", function (e) { if (e.target === confirmEl) closeConfirm(); });
+    $("#cfBook").addEventListener("click", function () {
+      if (!pendingUrl) return;
+      var win = window.open(pendingUrl, "_blank");
+      if (win) win.opener = null; else window.location.href = pendingUrl;
+      confirmEl.hidden = true;
       closeBooking();
     });
   }
